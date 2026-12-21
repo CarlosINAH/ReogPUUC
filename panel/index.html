@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plataformas · Conservación y Restauración · Centro INAH Yucatán</title>
+  <link rel="icon" href="favicon.ico">
+  <style>
+    /* ============================================================
+       Panel de plataformas — Centro INAH Yucatán
+       Paleta tomada de la Plataforma POA (tema.css) y de REGISTRO
+       (style.css): tinta azul pizarra y un solo acento azul profundo.
+       ============================================================ */
+    :root {
+      color-scheme: light dark;
+      --fondo: #f4f6f8;
+      --tarjeta: #ffffff;
+      --borde: #e3e8ee;
+      --tinta: #1a2a3c;
+      --tinta-suave: #3d4f63;
+      --apagado: #566476;
+      --acento: #145f88;
+      --acento-tinte: #e2f0f7;
+      --pendiente: #8a5510;
+      --pendiente-tinte: #fbf2e3;
+      --radio: 12px;
+      --fuente: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fondo: #10171f;
+        --tarjeta: #18222d;
+        --borde: #2a3644;
+        --tinta: #e8eef4;
+        --tinta-suave: #c3ceda;
+        --apagado: #9aa8b8;
+        --acento: #7cc3e6;
+        --acento-tinte: #173447;
+        --pendiente: #e5b66b;
+        --pendiente-tinte: #3a2e1a;
+      }
+      .logo { filter: invert(1); }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--fuente);
+      color: var(--tinta);
+      background: var(--fondo);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .contenedor { max-width: 860px; margin: 0 auto; padding: 40px 24px 56px; }
+
+    /* Encabezado */
+    header {
+      display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+      padding-bottom: 28px; border-bottom: 1px solid var(--borde); margin-bottom: 32px;
+    }
+    .logo { height: 64px; width: auto; }
+    header h1 { margin: 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
+    header p { margin: 4px 0 0; color: var(--apagado); font-size: 0.95rem; }
+
+    /* Rejilla de tarjetas */
+    .rejilla {
+      display: grid; gap: 20px;
+      grid-template-columns: repeat(2, 1fr);
+      list-style: none; margin: 0; padding: 0;
+    }
+    .tarjeta {
+      display: flex; flex-direction: column;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      padding: 22px 22px 20px;
+      height: 100%;
+    }
+    .tarjeta .sigla {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--acento);
+    }
+    .tarjeta h2 { margin: 6px 0 8px; font-size: 1.15rem; font-weight: 600; }
+    .tarjeta p { margin: 0 0 18px; color: var(--tinta-suave); font-size: 0.93rem; flex: 1; }
+
+    .boton {
+      align-self: flex-start;
+      display: inline-block; padding: 9px 16px; border-radius: 8px;
+      background: var(--acento); color: var(--tarjeta);
+      font-weight: 600; font-size: 0.9rem; text-decoration: none;
+    }
+    .boton:hover { filter: brightness(1.1); }
+    .boton:focus-visible { outline: 3px solid var(--acento-tinte); outline-offset: 2px; }
+
+    .estado {
+      align-self: flex-start;
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600;
+      background: var(--pendiente-tinte); color: var(--pendiente);
+    }
+    .tarjeta.inactiva { border-style: dashed; }
+    .tarjeta.inactiva h2, .tarjeta.inactiva p { color: var(--apagado); }
+
+    @media (max-width: 640px) {
+      .rejilla { grid-template-columns: 1fr; }
+      .logo { height: 52px; }
+    }
+
+    footer { margin-top: 40px; color: var(--apagado); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <header>
+      <img class="logo" src="logo-inah.png" alt="INAH · Conservación - Restauración · Yucatán">
+      <div>
+        <h1>Plataformas de Conservación y Restauración</h1>
+        <p>Centro INAH Yucatán · punto de entrada único</p>
+      </div>
+    </header>
+
+    <main>
+      <ul class="rejilla" id="plataformas"></ul>
+    </main>
+
+    <footer>
+      Instituto Nacional de Antropología e Historia · Centro INAH Yucatán
+    </footer>
+  </div>
+
+  <script>
+    // ------------------------------------------------------------
+    // Configuración: para agregar o cambiar una plataforma, edita
+    // solo esta lista. Si "url" está vacía, la tarjeta se muestra
+    // con el texto de "estado" en lugar del botón.
+    // ------------------------------------------------------------
+    const PLATAFORMAS = [
+      {
+        sigla: "POA",
+        nombre: "Plataforma POA",
+        descripcion: "Programa Operativo Anual de la Sección de Conservación y Restauración: captura de actividades, consolidado, mapas y PDF.",
+        url: "https://poa-inah-yucatan.fly.dev/entrar",
+      },
+      {
+        sigla: "Registro",
+        nombre: "Registro de bienes",
+        descripcion: "Ingresos y salidas de bienes patrimoniales, con ficha PDF de cada pieza.",
+        url: "", // Pendiente: URL pública de Railway
+        estado: "Enlace por configurar",
+      },
+      {
+        sigla: "RE-ORG",
+        nombre: "RE-ORG Museo del Puuc",
+        descripcion: "Monitoreo y control de humedad relativa: colocación de deshumidificadores y dataloggers en las salas.",
+        url: "https://carlosinah.github.io/ReogPUUC/",
+      },
+      {
+        sigla: "Oficios",
+        nombre: "Oficios de comisión",
+        descripcion: "Elaboración y seguimiento de oficios de comisión del personal.",
+        url: "",
+        estado: "Próximamente",
+      },
+    ];
+
+    // Construye las tarjetas con textContent (sin HTML incrustado).
+    const lista = document.getElementById("plataformas");
+    for (const p of PLATAFORMAS) {
+      const li = document.createElement("li");
+      const tarjeta = document.createElement("article");
+      tarjeta.className = "tarjeta" + (p.url ? "" : " inactiva");
+
+      const sigla = document.createElement("span");
+      sigla.className = "sigla";
+      sigla.textContent = p.sigla;
+
+      const titulo = document.createElement("h2");
+      titulo.textContent = p.nombre;
+
+      const texto = document.createElement("p");
+      texto.textContent = p.descripcion;
+
+      tarjeta.append(sigla, titulo, texto);
+
+      if (p.url) {
+        const enlace = document.createElement("a");
+        enlace.className = "boton";
+        enlace.href = p.url;
+        enlace.target = "_blank";
+        enlace.rel = "noopener";
+        enlace.textContent = "Abrir";
+        enlace.setAttribute("aria-label", "Abrir " + p.nombre);
+        tarjeta.append(enlace);
+      } else {
+        const estado = document.createElement("span");
+        estado.className = "estado";
+        estado.textContent = p.estado || "Próximamente";
+        tarjeta.append(estado);
+      }
+
+      li.append(tarjeta);
+      lista.append(li);
+    }
+  </script>
+</body>
+</html>
